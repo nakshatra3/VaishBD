@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+/* Design tokens — change colours and fonts for the whole site here. */
+@theme {
+  --color-ivory: #fbf7f0;
+  --color-cream: #f6efe3;
+  --color-champagne: #efe2cc;
+  --color-blush: #f2d9d3;
+  --color-rose: #d9a3a0;
+  --color-burgundy: #7a2e3a;
+  --color-wine: #5a1f2a;
+  --color-gold: #b38f55;
+  --color-gold-soft: #d9bf8c;
+  --color-ink: #2f2427;
+  --color-muted: #75666a;
+
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-size: 16.5px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    text-wrap: balance;
+    line-height: 1.05;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-wine);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+  body.locked {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Soft paper grain used on letters and cards */
+  .paper {
+    background-color: #fffcf6;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgb(239 226 204 / 0.45), transparent 55%),
+      radial-gradient(circle at 85% 90%, rgb(242 217 211 / 0.4), transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* A thin gold hairline ornament */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--color-gold);
+  }
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, currentColor 60%, transparent);
+    opacity: 0.6;
+  }
+
+  /* Placeholder text: anything written as [like this] in birthdayContent.ts */
+  .placeholder-text {
+    color: var(--color-muted);
+    font-style: italic;
+    text-decoration: underline dashed rgb(179 143 85 / 0.55);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  /* 3D flip cards */
+  .flip {
+    perspective: 1200px;
+  }
+  .flip-inner {
+    position: relative;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s var(--ease-soft);
+  }
+  .flip[data-flipped='true'] .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+
+  /* Horizontal scroll rows (gallery tabs, wishes on mobile) */
+  .scroll-row {
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Volume slider */
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      var(--color-burgundy) var(--fill, 60%),
+      rgb(122 46 58 / 0.18) var(--fill, 60%)
+    );
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-ivory);
+    border: 2px solid var(--color-burgundy);
+  }
+  .range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-ivory);
+    border: 2px solid var(--color-burgundy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
